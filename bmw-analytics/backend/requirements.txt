@@ -1,0 +1,5 @@
+pip install flask==3.0.0
+pip install flask-cors==4.0.0
+pip install pandas==2.1.4
+pip install requests==2.31.0
+pip install gunicorn==21.2.0

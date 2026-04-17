@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW Global Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bmw-blue: #1c69d4;
+      --bmw-dark: #0a0a0a;
+      --bmw-darker: #050505;
+      --bmw-mid: #111318;
+      --bmw-surface: #161a22;
+      --bmw-border: #222733;
+      --bmw-text: #e8eaf0;
+      --bmw-muted: #6b7280;
+      --bmw-accent: #1c69d4;
+      --bmw-gold: #c9a84c;
+      --bmw-success: #22c55e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bmw-darker);
+      color: var(--bmw-text);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--bmw-dark);
+      border-bottom: 1px solid var(--bmw-border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      color: var(--bmw-text);
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      color: var(--bmw-muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--bmw-muted);
+      padding: 8px 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    nav button:hover { color: var(--bmw-text); background: rgba(255,255,255,0.05); }
+    nav button.active { color: var(--bmw-blue); background: rgba(28,105,212,0.12); }
+
+    /* ── PAGES ── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── DASHBOARD ── */
+    .dashboard-hero {
+      background: linear-gradient(135deg, #050a18 0%, #0d1929 50%, #050a18 100%);
+      border-bottom: 1px solid var(--bmw-border);
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dashboard-hero::before {
+      content: 'BMW';
+      position: absolute;
+      right: -1rem;
+      top: -2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15rem;
+      color: rgba(28,105,212,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title span { color: var(--bmw-blue); }
+
+    .hero-sub {
+      color: var(--bmw-muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--bmw-border);
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bmw-surface);
+      padding: 1.5rem;
+    }
+
+    .stat-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--bmw-blue);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--bmw-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    /* Charts area */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--bmw-border);
+      margin: 0 0 1px;
+    }
+
+    .chart-panel {
+      background: var(--bmw-surface);
+      padding: 1.5rem;
+    }
+
+    .chart-panel.full { grid-column: 1 / -1; }
+
+    .panel-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bmw-muted);
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--bmw-border);
+      padding-bottom: 0.8rem;
+    }
+
+    .panel-title span {
+      color: var(--bmw-blue);
+    }
+
+    canvas { max-height: 260px; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      background: var(--bmw-mid);
+      border-bottom: 1px solid var(--bmw-border);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.72rem;
+      color: var(--bmw-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    select {
+      background: var(--bmw-surface);
+      border: 1px solid var(--bmw-border);
+      color: var(--bmw-text);
+      padding: 6px 12px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.85rem;
+      border-radius: 3px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select:focus { border-color: var(--bmw-blue); }
+
+    /* ── IMAGE ANALYZER ── */
+    .analyzer-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      min-height: calc(100vh - 65px);
+    }
+
+    .upload-panel {
+      background: var(--bmw-surface);
+      border-right: 1px solid var(--bmw-border);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .upload-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    .upload-title span { color: var(--bmw-blue); }
+
+    .drop-zone {
+      border: 2px dashed var(--bmw-border);
+      border-radius: 6px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--bmw-blue);
+      background: rgba(28,105,212,0.05);
+    }
+
+    .drop-icon {
+      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      opacity: 0.5;
+    }
+
+    .drop-text {
+      font-size: 0.85rem;
+      color: var(--bmw-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .drop-hint {
+      font-size: 0.72rem;
+      color: var(--bmw-border);
+      letter-spacing: 0.1em;
+    }
+
+    #fileInput { display: none; }
+
+    .preview-img {
+      width: 100%;
+      border-radius: 4px;
+      border: 1px solid var(--bmw-border);
+      display: none;
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    .btn-analyze {
+      background: var(--bmw-blue);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+      display: none;
+    }
+
+    .btn-analyze:hover { background: #2578e8; }
+    .btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .results-panel {
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .result-card {
+      background: var(--bmw-surface);
+      border: 1px solid var(--bmw-border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .result-model {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+      color: var(--bmw-blue);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .result-confidence {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .confidence-high { background: rgba(34,197,94,0.15); color: #22c55e; }
+    .confidence-medium { background: rgba(234,179,8,0.15); color: #eab308; }
+    .confidence-low { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+    .result-desc {
+      font-size: 0.88rem;
+      color: var(--bmw-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mini-stat {
+      background: var(--bmw-mid);
+      border-radius: 4px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .mini-stat-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--bmw-blue);
+    }
+
+    .mini-stat-lbl {
+      font-size: 0.65rem;
+      color: var(--bmw-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .region-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .region-table th {
+      text-align: left;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bmw-muted);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--bmw-border);
+    }
+
+    .region-table td {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(34,39,51,0.5);
+    }
+
+    .region-table tr:last-child td { border-bottom: none; }
+
+    .region-bar {
+      height: 4px;
+      background: var(--bmw-border);
+      border-radius: 2px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .region-bar-fill {
+      height: 100%;
+      background: var(--bmw-blue);
+      border-radius: 2px;
+    }
+
+    .key-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--bmw-muted);
+    }
+
+    .fact-item::before {
+      content: '→';
+      color: var(--bmw-blue);
+      flex-shrink: 0;
+    }
+
+    .loading-state {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--bmw-border);
+      border-top-color: var(--bmw-blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bmw-muted);
+    }
+
+    .placeholder-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 400px;
+      color: var(--bmw-muted);
+      text-align: center;
+    }
+
+    .placeholder-icon { font-size: 4rem; opacity: 0.2; margin-bottom: 1rem; }
+    .placeholder-text { font-size: 0.9rem; }
+
+    /* ── REPORT ── */
+    .report-layout {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .report-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--bmw-blue);
+    }
+
+    .report-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .report-model-select {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-report {
+      background: var(--bmw-blue);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .btn-report:hover { background: #2578e8; }
+
+    .report-section {
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--bmw-muted);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--bmw-border);
+    }
+
+    .report-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .report-stat {
+      background: var(--bmw-surface);
+      border: 1px solid var(--bmw-border);
+      border-radius: 4px;
+      padding: 1.2rem;
+    }
+
+    .report-stat-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--bmw-blue);
+    }
+
+    .report-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--bmw-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .report-charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .report-chart-box {
+      background: var(--bmw-surface);
+      border: 1px solid var(--bmw-border);
+      border-radius: 4px;
+      padding: 1.2rem;
+    }
+
+    .btn-print {
+      background: none;
+      border: 1px solid var(--bmw-border);
+      color: var(--bmw-muted);
+      padding: 8px 18px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+
+    .btn-print:hover { border-color: var(--bmw-blue); color: var(--bmw-blue); }
+
+    /* API Config */
+    .api-notice {
+      background: rgba(28,105,212,0.1);
+      border: 1px solid rgba(28,105,212,0.3);
+      border-radius: 4px;
+      padding: 1rem;
+      font-size: 0.82rem;
+      color: var(--bmw-muted);
+      margin-bottom: 1rem;
+    }
+
+    .api-notice strong { color: var(--bmw-blue); }
+
+    @media print {
+      header, nav, .filters, .btn-print, .report-model-select select, .btn-report { display: none; }
+      body { background: white; color: black; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="19" stroke="#1c69d4" stroke-width="1.5"/>
+      <path d="M20 1v38M1 20h38" stroke="#1c69d4" stroke-width="0.8" opacity="0.5"/>
+      <path d="M20 1 A19 19 0 0 1 20 39" fill="#1c69d4" opacity="0.15"/>
+      <path d="M20 39 A19 19 0 0 1 20 1" fill="#ffffff" opacity="0.05"/>
+      <text x="20" y="24" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="#1c69d4" letter-spacing="1">BMW</text>
+    </svg>
+    <div>
+      <div class="logo-text">BMW Analytics</div>
+      <div class="logo-sub">Global Sales Intelligence</div>
+    </div>
+  </div>
+  <nav>
+    <button class="active" onclick="showPage('dashboard', this)">Dashboard</button>
+    <button onclick="showPage('analyzer', this)">Image Analyzer</button>
+    <button onclick="showPage('report', this)">Report</button>
+  </nav>
+</header>
+
+<!-- ══ DASHBOARD ══ -->
+<div id="dashboard" class="page active">
+  <div class="dashboard-hero">
+    <div class="hero-title">BMW <span>Global Sales</span><br>Analytics 2010–2024</div>
+    <div class="hero-sub">50,000 Records · 6 Regions · 11 Models · 15 Years</div>
+  </div>
+
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card"><div class="stat-value" id="s-total">—</div><div class="stat-label">Total Units Sold</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-avg">—</div><div class="stat-label">Avg Price (USD)</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-models">11</div><div class="stat-label">Models Tracked</div></div>
+    <div class="stat-card"><div class="stat-value" id="s-regions">6</div><div class="stat-label">Global Regions</div></div>
+  </div>
+
+  <div class="filters">
+    <span class="filter-label">Filter by</span>
+    <select id="filterModel" onchange="refreshCharts()">
+      <option value="">All Models</option>
+    </select>
+    <select id="filterRegion" onchange="refreshCharts()">
+      <option value="">All Regions</option>
+    </select>
+    <select id="filterYear" onchange="refreshCharts()">
+      <option value="">All Years</option>
+    </select>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-panel">
+      <div class="panel-title">Sales by <span>Region</span></div>
+      <canvas id="regionChart"></canvas>
+    </div>
+    <div class="chart-panel">
+      <div class="panel-title">Sales by <span>Model</span></div>
+      <canvas id="modelChart"></canvas>
+    </div>
+    <div class="chart-panel full">
+      <div class="panel-title">Yearly Sales <span>Trend</span></div>
+      <canvas id="yearChart"></canvas>
+    </div>
+    <div class="chart-panel">
+      <div class="panel-title">Fuel Type <span>Distribution</span></div>
+      <canvas id="fuelChart"></canvas>
+    </div>
+    <div class="chart-panel">
+      <div class="panel-title">Avg Price by <span>Region</span></div>
+      <canvas id="priceChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ══ IMAGE ANALYZER ══ -->
+<div id="analyzer" class="page">
+  <div class="analyzer-layout">
+    <div class="upload-panel">
+      <div>
+        <div class="upload-title">Car <span>Identifier</span></div>
+        <p style="font-size:0.82rem;color:var(--bmw-muted);margin-top:0.5rem">Upload a BMW car photo to get global sales data, pricing, and regional breakdown powered by AI.</p>
+      </div>
+
+      <div class="api-notice">
+        <strong>Note:</strong> Image analysis requires the backend server running with <code>ANTHROPIC_API_KEY</code> set. See README for setup.
+      </div>
+
+      <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <div class="drop-icon">🚗</div>
+        <div class="drop-text">Drop BMW photo here or click to browse</div>
+        <div class="drop-hint">JPG, PNG, WEBP · Max 10MB</div>
+        <input type="file" id="fileInput" accept="image/*" onchange="handleFile(event)" />
+      </div>
+
+      <img id="previewImg" class="preview-img" />
+
+      <button class="btn-analyze" id="btnAnalyze" onclick="analyzeImage()">
+        Analyze Car
+      </button>
+    </div>
+
+    <div class="results-panel" id="resultsPanel">
+      <div class="placeholder-state" id="placeholderState">
+        <div class="placeholder-icon">📊</div>
+        <div class="placeholder-text">Upload a BMW photo to see<br>global sales intelligence</div>
+      </div>
+      <div class="loading-state" id="loadingState">
+        <div class="spinner"></div>
+        <div class="loading-text">Analyzing Vehicle...</div>
+      </div>
+      <div id="analysisResult"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REPORT ══ -->
+<div id="report" class="page">
+  <div class="report-layout">
+    <div class="report-header">
+      <div class="report-title" id="reportTitle">BMW Report</div>
+      <div class="report-model-select">
+        <select id="reportModelSelect">
+          <option value="">Select Model</option>
+        </select>
+        <button class="btn-report" onclick="generateReport()">Generate</button>
+        <button class="btn-print" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+
+    <div id="reportContent">
+      <p style="color:var(--bmw-muted);font-size:0.9rem;text-align:center;padding:4rem 0">Select a BMW model and click Generate to create a detailed report.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'http://localhost:5000/api';
+let charts = {};
+let summaryData = null;
+
+// ── INIT ──
+async function init() {
+  try {
+    const res = await fetch(`${API}/summary`);
+    summaryData = await res.json();
+
+    // Stats
+    document.getElementById('s-total').textContent = summaryData.total_sales.toLocaleString();
+    document.getElementById('s-avg').textContent = '$' + Math.round(summaryData.avg_price).toLocaleString();
+
+    // Filters
+    const modelSel = document.getElementById('filterModel');
+    const regionSel = document.getElementById('filterRegion');
+    const yearSel = document.getElementById('filterYear');
+    const reportModelSel = document.getElementById('reportModelSelect');
+
+    summaryData.models.forEach(m => {
+      modelSel.innerHTML += `<option>${m}</option>`;
+      reportModelSel.innerHTML += `<option>${m}</option>`;
+    });
+    summaryData.regions.forEach(r => regionSel.innerHTML += `<option>${r}</option>`);
+    summaryData.years.forEach(y => yearSel.innerHTML += `<option>${y}</option>`);
+
+    await refreshCharts();
+  } catch(e) {
+    console.error('API not reachable – using embedded data', e);
+    loadFallbackData();
+  }
+}
+
+function loadFallbackData() {
+  // Use summary embedded at build time if backend not running
+  if (!summaryData) return;
+  document.getElementById('s-total').textContent = summaryData.total_sales.toLocaleString();
+  document.getElementById('s-avg').textContent = '$' + Math.round(summaryData.avg_price).toLocaleString();
+  renderChartsFromSummary();
+}
+
+async function fetchJson(url) {
+  const r = await fetch(url);
+  return r.json();
+}
+
+function params() {
+  const m = document.getElementById('filterModel').value;
+  const r = document.getElementById('filterRegion').value;
+  const y = document.getElementById('filterYear').value;
+  const p = new URLSearchParams();
+  if (m) p.set('model', m);
+  if (r) p.set('region', r);
+  if (y) p.set('year', y);
+  return p.toString() ? '?' + p.toString() : '';
+}
+
+async function refreshCharts() {
+  try {
+    const [regions, models, years, fuels] = await Promise.all([
+      fetchJson(`${API}/sales/region${params()}`),
+      fetchJson(`${API}/sales/model${params()}`),
+      fetchJson(`${API}/sales/yearly${params()}`),
+      fetchJson(`${API}/sales/fuel`)
+    ]);
+    renderCharts(regions, models, years, fuels);
+  } catch(e) {
+    if (summaryData) renderChartsFromSummary();
+  }
+}
+
+function renderChartsFromSummary() {
+  renderCharts(summaryData.region_sales, summaryData.model_sales, summaryData.year_sales, []);
+}
+
+// ── CHART DEFAULTS ──
+const chartDefaults = {
+  color: '#e8eaf0',
+  plugins: { legend: { labels: { color: '#6b7280', font: { family: 'Barlow', size: 11 } } } }
+};
+
+const blue = 'rgba(28,105,212,0.8)';
+const blues = ['#1c69d4','#2578e8','#3d8ef0','#5aa3f5','#77b8f8','#95ccfb'];
+const gold = 'rgba(201,168,76,0.8)';
+
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+function renderCharts(regions, models, years, fuels) {
+  // Region bar
+  destroyChart('region');
+  charts.region = new Chart(document.getElementById('regionChart'), {
+    type: 'bar',
+    data: {
+      labels: regions.map(r => r.Region),
+      datasets: [{ label: 'Total Units', data: regions.map(r => r.total_sales), backgroundColor: blues, borderRadius: 3 }]
+    },
+    options: { ...chartDefaults, responsive: true, plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: { x: { ticks: { color: '#6b7280' }, grid: { color: 'rgba(255,255,255,0.03)' } }, y: { ticks: { color: '#6b7280' }, grid: { color: 'rgba(255,255,255,0.05)' } } }
+    }
+  });
+
+  // Model donut
+  destroyChart('model');
+  charts.model = new Chart(document.getElementById('modelChart'), {
+    type: 'doughnut',
+    data: {
+      labels: models.map(m => m.Model),
+      datasets: [{ data: models.map(m => m.total_sales), backgroundColor: blues, borderWidth: 0, hoverOffset: 8 }]
+    },
+    options: { responsive: true, cutout: '65%', plugins: { legend: { position: 'right', labels: { color: '#6b7280', font: { family: 'Barlow', size: 10 }, boxWidth: 10 } } } }
+  });
+
+  // Yearly line
+  destroyChart('year');
+  charts.year = new Chart(document.getElementById('yearChart'), {
+    type: 'line',
+    data: {
+      labels: years.map(y => y.Year),
+      datasets: [
+        { label: 'Sales Volume', data: years.map(y => y.total_sales), borderColor: '#1c69d4', backgroundColor: 'rgba(28,105,212,0.1)', fill: true, tension: 0.4, pointBackgroundColor: '#1c69d4', pointRadius: 4 },
+        { label: 'Avg Price', data: years.map(y => y.avg_price), borderColor: '#c9a84c', backgroundColor: 'transparent', yAxisID: 'y2', tension: 0.4, pointBackgroundColor: '#c9a84c', pointRadius: 4 }
+      ]
+    },
+    options: { responsive: true, plugins: { legend: { labels: { color: '#6b7280', font: { family: 'Barlow', size: 11 } } } },
+      scales: {
+        x: { ticks: { color: '#6b7280' }, grid: { color: 'rgba(255,255,255,0.03)' } },
+        y: { ticks: { color: '#6b7280' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+        y2: { position: 'right', ticks: { color: '#c9a84c' }, grid: { display: false } }
+      }
+    }
+  });
+
+  // Fuel pie
+  destroyChart('fuel');
+  if (fuels.length) {
+    charts.fuel = new Chart(document.getElementById('fuelChart'), {
+      type: 'pie',
+      data: {
+        labels: fuels.map(f => f.Fuel_Type),
+        datasets: [{ data: fuels.map(f => f.total_sales), backgroundColor: blues, borderWidth: 0 }]
+      },
+      options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#6b7280', font: { family: 'Barlow', size: 10 }, boxWidth: 10 } } } }
+    });
+  }
+
+  // Price by region
+  destroyChart('price');
+  charts.price = new Chart(document.getElementById('priceChart'), {
+    type: 'bar',
+    data: {
+      labels: regions.map(r => r.Region),
+      datasets: [{ label: 'Avg Price USD', data: regions.map(r => Math.round(r.avg_price)), backgroundColor: gold, borderRadius: 3 }]
+    },
+    options: { ...chartDefaults, responsive: true, plugins: { ...chartDefaults.plugins, legend: { display: false } },
+      scales: { x: { ticks: { color: '#6b7280' }, grid: { color: 'rgba(255,255,255,0.03)' } }, y: { ticks: { color: '#6b7280', callback: v => '$'+v.toLocaleString() }, grid: { color: 'rgba(255,255,255,0.05)' } } }
+    }
+  });
+}
+
+// ── IMAGE ANALYZER ──
+let imageBase64 = null;
+let imageType = null;
+
+function handleFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  imageType = file.type;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    imageBase64 = ev.target.result.split(',')[1];
+    document.getElementById('previewImg').src = ev.target.result;
+    document.getElementById('previewImg').style.display = 'block';
+    document.getElementById('btnAnalyze').style.display = 'block';
+    document.getElementById('placeholderState').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// Drag and drop
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) {
+    const dt = new DataTransfer(); dt.items.add(file);
+    document.getElementById('fileInput').files = dt.files;
+    handleFile({ target: { files: [file] } });
+  }
+});
+
+async function analyzeImage() {
+  if (!imageBase64) return;
+  document.getElementById('btnAnalyze').disabled = true;
+  document.getElementById('loadingState').style.display = 'block';
+  document.getElementById('analysisResult').innerHTML = '';
+
+  try {
+    const res = await fetch(`${API}/analyze-image`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image: imageBase64, type: imageType })
+    });
+    const data = await res.json();
+    if (data.success) renderAnalysis(data.analysis);
+    else document.getElementById('analysisResult').innerHTML = `<div class="result-card"><p style="color:#ef4444">Error: ${data.error}</p></div>`;
+  } catch(e) {
+    document.getElementById('analysisResult').innerHTML = `<div class="result-card"><p style="color:#ef4444">Could not reach backend server. Please start the Flask server first.</p></div>`;
+  }
+  document.getElementById('loadingState').style.display = 'none';
+  document.getElementById('btnAnalyze').disabled = false;
+}
+
+function renderAnalysis(a) {
+  const maxSales = Math.max(...(a.regional_breakdown || []).map(r => r.sales));
+  const confClass = { High: 'confidence-high', Medium: 'confidence-medium', Low: 'confidence-low' }[a.confidence] || 'confidence-medium';
+  const realData = a.real_data || {};
+
+  const html = `
+    <div class="result-card">
+      <div class="result-model">BMW ${a.identified_model}</div>
+      <span class="result-confidence ${confClass}">${a.confidence} Confidence</span>
+      <p class="result-desc">${a.description}</p>
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-val">${(realData.total_sales_in_dataset || a.global_sales?.total_units || 0).toLocaleString()}</div>
+          <div class="mini-stat-lbl">Units in Dataset</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">$${Math.round(realData.avg_price_in_dataset || a.price_info?.avg_price_usd || 0).toLocaleString()}</div>
+          <div class="mini-stat-lbl">Avg Price USD</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-val">${a.global_sales?.top_region || '—'}</div>
+          <div class="mini-stat-lbl">Top Region</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-card">
+      <div class="panel-title">Regional Sales <span style="color:var(--bmw-blue)">Breakdown</span></div>
+      <table class="region-table">
+        <thead><tr><th>Region</th><th>Units Sold</th><th>Avg Price</th><th>Share</th></tr></thead>
+        <tbody>
+          ${(a.regional_breakdown || []).map(r => `
+            <tr>
+              <td>${r.region}</td>
+              <td>${r.sales.toLocaleString()}</td>
+              <td>$${r.avg_price.toLocaleString()}</td>
+              <td style="width:120px">
+                <div class="region-bar"><div class="region-bar-fill" style="width:${Math.round(r.sales/maxSales*100)}%"></div></div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="result-card">
+      <div class="panel-title">Key <span style="color:var(--bmw-blue)">Facts</span></div>
+      <div class="key-facts">
+        ${(a.key_facts || []).map(f => `<div class="fact-item">${f}</div>`).join('')}
+      </div>
+    </div>
+
+    <div style="text-align:right;margin-top:0.5rem">
+      <button class="btn-print" onclick="showPage('report',null); document.getElementById('reportModelSelect').value='${a.identified_model}'; generateReport()">
+        → Generate Full Report
+      </button>
+    </div>
+  `;
+  document.getElementById('analysisResult').innerHTML = html;
+}
+
+// ── REPORT ──
+async function generateReport() {
+  const model = document.getElementById('reportModelSelect').value;
+  if (!model) { alert('Please select a model'); return; }
+  document.getElementById('reportTitle').textContent = `BMW ${model}`;
+
+  try {
+    const res = await fetch(`${API}/report`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model }) });
+    const data = await res.json();
+    renderReport(data);
+  } catch(e) {
+    document.getElementById('reportContent').innerHTML = '<p style="color:#ef4444;text-align:center;padding:3rem">Backend server not running. Please start Flask server.</p>';
+  }
+}
+
+function renderReport(d) {
+  const html = `
+    <div class="report-section">
+      <div class="section-title">Summary</div>
+      <div class="report-stats-grid">
+        <div class="report-stat"><div class="report-stat-val">${d.summary.total_sales.toLocaleString()}</div><div class="report-stat-lbl">Total Units Sold</div></div>
+        <div class="report-stat"><div class="report-stat-val">$${Math.round(d.summary.avg_price).toLocaleString()}</div><div class="report-stat-lbl">Average Price</div></div>
+        <div class="report-stat"><div class="report-stat-val">${d.summary.total_records.toLocaleString()}</div><div class="report-stat-lbl">Data Records</div></div>
+        <div class="report-stat"><div class="report-stat-val">$${d.summary.min_price.toLocaleString()}</div><div class="report-stat-lbl">Min Price</div></div>
+        <div class="report-stat"><div class="report-stat-val">$${d.summary.max_price.toLocaleString()}</div><div class="report-stat-lbl">Max Price</div></div>
+        <div class="report-stat"><div class="report-stat-val">${d.summary.top_region}</div><div class="report-stat-lbl">Top Region</div></div>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <div class="section-title">Regional &amp; Yearly Analysis</div>
+      <div class="report-charts">
+        <div class="report-chart-box">
+          <div class="panel-title">By Region</div>
+          <canvas id="rRegionChart"></canvas>
+        </div>
+        <div class="report-chart-box">
+          <div class="panel-title">By Fuel Type</div>
+          <canvas id="rFuelChart"></canvas>
+        </div>
+        <div class="report-chart-box" style="grid-column:1/-1">
+          <div class="panel-title">Yearly Trend</div>
+          <canvas id="rYearChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <div class="section-title">Regional Breakdown Detail</div>
+      <table class="region-table" style="background:var(--bmw-surface);border:1px solid var(--bmw-border);border-radius:4px">
+        <thead><tr><th>Region</th><th>Units Sold</th><th>Avg Price</th><th>Records</th></tr></thead>
+        <tbody>
+          ${d.regional_breakdown.map(r => `
+            <tr>
+              <td>${r.Region}</td>
+              <td>${r.total_sales.toLocaleString()}</td>
+              <td>$${Math.round(r.avg_price).toLocaleString()}</td>
+              <td>${r.count.toLocaleString()}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById('reportContent').innerHTML = html;
+
+  // Draw report charts
+  setTimeout(() => {
+    const blues = ['#1c69d4','#2578e8','#3d8ef0','#5aa3f5','#77b8f8','#95ccfb'];
+    destroyChart('rRegion');
+    charts.rRegion = new Chart(document.getElementById('rRegionChart'), {
+      type: 'bar',
+      data: { labels: d.regional_breakdown.map(r=>r.Region), datasets: [{ label: 'Units', data: d.regional_breakdown.map(r=>r.total_sales), backgroundColor: blues, borderRadius: 3 }] },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#6b7280' } }, y: { ticks: { color: '#6b7280' } } } }
+    });
+    destroyChart('rFuel');
+    charts.rFuel = new Chart(document.getElementById('rFuelChart'), {
+      type: 'doughnut',
+      data: { labels: d.fuel_breakdown.map(f=>f.Fuel_Type), datasets: [{ data: d.fuel_breakdown.map(f=>f.total_sales), backgroundColor: blues, borderWidth: 0 }] },
+      options: { responsive: true, cutout: '60%', plugins: { legend: { position: 'bottom', labels: { color: '#6b7280', font: { size: 10 } } } } }
+    });
+    destroyChart('rYear');
+    charts.rYear = new Chart(document.getElementById('rYearChart'), {
+      type: 'line',
+      data: { labels: d.yearly_trend.map(y=>y.Year), datasets: [{ label: 'Units', data: d.yearly_trend.map(y=>y.total_sales), borderColor: '#1c69d4', backgroundColor: 'rgba(28,105,212,0.1)', fill: true, tension: 0.4 }] },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#6b7280' } }, y: { ticks: { color: '#6b7280' } } } }
+    });
+  }, 50);
+}
+
+// ── NAV ──
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+init();
+</script>
+</body>
+</html>

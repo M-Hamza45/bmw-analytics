@@ -1,0 +1,630 @@
+{
+  "total_records": 50000,
+  "total_sales": 253375734,
+  "avg_price": 75034.6,
+  "models": [
+    "5 Series",
+    "i8",
+    "X3",
+    "7 Series",
+    "M5",
+    "3 Series",
+    "X1",
+    "M3",
+    "X5",
+    "i3",
+    "X6"
+  ],
+  "regions": [
+    "Asia",
+    "North America",
+    "Middle East",
+    "South America",
+    "Europe",
+    "Africa"
+  ],
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "fuel_types": [
+    "Petrol",
+    "Hybrid",
+    "Diesel",
+    "Electric"
+  ],
+  "region_sales": [
+    {
+      "Region": "Africa",
+      "total_sales": 41565252,
+      "avg_price": 74885.77,
+      "count": 8253
+    },
+    {
+      "Region": "Asia",
+      "total_sales": 42974277,
+      "avg_price": 75554.93,
+      "count": 8454
+    },
+    {
+      "Region": "Europe",
+      "total_sales": 42555138,
+      "avg_price": 74988.36,
+      "count": 8334
+    },
+    {
+      "Region": "Middle East",
+      "total_sales": 42326620,
+      "avg_price": 74726.79,
+      "count": 8373
+    },
+    {
+      "Region": "North America",
+      "total_sales": 42402629,
+      "avg_price": 75070.05,
+      "count": 8335
+    },
+    {
+      "Region": "South America",
+      "total_sales": 41551818,
+      "avg_price": 74973.6,
+      "count": 8251
+    }
+  ],
+  "model_sales": [
+    {
+      "Model": "3 Series",
+      "total_sales": 23281303,
+      "avg_price": 75566.23,
+      "count": 4595
+    },
+    {
+      "Model": "5 Series",
+      "total_sales": 23097519,
+      "avg_price": 75287.84,
+      "count": 4592
+    },
+    {
+      "Model": "7 Series",
+      "total_sales": 23786466,
+      "avg_price": 75570.2,
+      "count": 4666
+    },
+    {
+      "Model": "M3",
+      "total_sales": 22349694,
+      "avg_price": 74841.59,
+      "count": 4413
+    },
+    {
+      "Model": "M5",
+      "total_sales": 22779688,
+      "avg_price": 74474.93,
+      "count": 4478
+    },
+    {
+      "Model": "X1",
+      "total_sales": 23406060,
+      "avg_price": 75262.22,
+      "count": 4570
+    },
+    {
+      "Model": "X3",
+      "total_sales": 22745529,
+      "avg_price": 75016.62,
+      "count": 4497
+    },
+    {
+      "Model": "X5",
+      "total_sales": 22709749,
+      "avg_price": 74708.12,
+      "count": 4487
+    },
+    {
+      "Model": "X6",
+      "total_sales": 22661986,
+      "avg_price": 74434.6,
+      "count": 4478
+    },
+    {
+      "Model": "i3",
+      "total_sales": 23133849,
+      "avg_price": 74800.27,
+      "count": 4618
+    },
+    {
+      "Model": "i8",
+      "total_sales": 23423891,
+      "avg_price": 75366.27,
+      "count": 4606
+    }
+  ],
+  "year_sales": [
+    {
+      "Year": 2010,
+      "total_sales": 16933445,
+      "avg_price": 75072.22
+    },
+    {
+      "Year": 2011,
+      "total_sales": 16758941,
+      "avg_price": 75293.28
+    },
+    {
+      "Year": 2012,
+      "total_sales": 16751895,
+      "avg_price": 75019.57
+    },
+    {
+      "Year": 2013,
+      "total_sales": 16866733,
+      "avg_price": 74535.91
+    },
+    {
+      "Year": 2014,
+      "total_sales": 16958960,
+      "avg_price": 74556.54
+    },
+    {
+      "Year": 2015,
+      "total_sales": 17010207,
+      "avg_price": 74049.55
+    },
+    {
+      "Year": 2016,
+      "total_sales": 16957550,
+      "avg_price": 75543.54
+    },
+    {
+      "Year": 2017,
+      "total_sales": 16620811,
+      "avg_price": 75173.15
+    },
+    {
+      "Year": 2018,
+      "total_sales": 16412273,
+      "avg_price": 75455.48
+    },
+    {
+      "Year": 2019,
+      "total_sales": 17191956,
+      "avg_price": 75194.43
+    },
+    {
+      "Year": 2020,
+      "total_sales": 16310843,
+      "avg_price": 75057.67
+    },
+    {
+      "Year": 2021,
+      "total_sales": 16884666,
+      "avg_price": 75399.28
+    },
+    {
+      "Year": 2022,
+      "total_sales": 17920946,
+      "avg_price": 74967.88
+    },
+    {
+      "Year": 2023,
+      "total_sales": 16268654,
+      "avg_price": 75194.0
+    },
+    {
+      "Year": 2024,
+      "total_sales": 17527854,
+      "avg_price": 75025.85
+    }
+  ],
+  "model_region": [
+    {
+      "Model": "3 Series",
+      "Region": "Africa",
+      "total_sales": 3892595,
+      "avg_price": 76568.13
+    },
+    {
+      "Model": "3 Series",
+      "Region": "Asia",
+      "total_sales": 3962239,
+      "avg_price": 76187.71
+    },
+    {
+      "Model": "3 Series",
+      "Region": "Europe",
+      "total_sales": 3959930,
+      "avg_price": 76285.61
+    },
+    {
+      "Model": "3 Series",
+      "Region": "Middle East",
+      "total_sales": 3889367,
+      "avg_price": 74103.77
+    },
+    {
+      "Model": "3 Series",
+      "Region": "North America",
+      "total_sales": 3879277,
+      "avg_price": 75473.9
+    },
+    {
+      "Model": "3 Series",
+      "Region": "South America",
+      "total_sales": 3697895,
+      "avg_price": 74810.73
+    },
+    {
+      "Model": "5 Series",
+      "Region": "Africa",
+      "total_sales": 4020702,
+      "avg_price": 76388.35
+    },
+    {
+      "Model": "5 Series",
+      "Region": "Asia",
+      "total_sales": 3935629,
+      "avg_price": 74316.42
+    },
+    {
+      "Model": "5 Series",
+      "Region": "Europe",
+      "total_sales": 3855515,
+      "avg_price": 75690.97
+    },
+    {
+      "Model": "5 Series",
+      "Region": "Middle East",
+      "total_sales": 3708878,
+      "avg_price": 75793.38
+    },
+    {
+      "Model": "5 Series",
+      "Region": "North America",
+      "total_sales": 3691777,
+      "avg_price": 75934.94
+    },
+    {
+      "Model": "5 Series",
+      "Region": "South America",
+      "total_sales": 3885018,
+      "avg_price": 73664.62
+    },
+    {
+      "Model": "7 Series",
+      "Region": "Africa",
+      "total_sales": 3699471,
+      "avg_price": 76213.76
+    },
+    {
+      "Model": "7 Series",
+      "Region": "Asia",
+      "total_sales": 4004066,
+      "avg_price": 76187.16
+    },
+    {
+      "Model": "7 Series",
+      "Region": "Europe",
+      "total_sales": 3914409,
+      "avg_price": 73953.93
+    },
+    {
+      "Model": "7 Series",
+      "Region": "Middle East",
+      "total_sales": 4080751,
+      "avg_price": 75815.54
+    },
+    {
+      "Model": "7 Series",
+      "Region": "North America",
+      "total_sales": 4087259,
+      "avg_price": 76817.91
+    },
+    {
+      "Model": "7 Series",
+      "Region": "South America",
+      "total_sales": 4000510,
+      "avg_price": 74402.11
+    },
+    {
+      "Model": "M3",
+      "Region": "Africa",
+      "total_sales": 3448709,
+      "avg_price": 75353.53
+    },
+    {
+      "Model": "M3",
+      "Region": "Asia",
+      "total_sales": 3935579,
+      "avg_price": 76571.9
+    },
+    {
+      "Model": "M3",
+      "Region": "Europe",
+      "total_sales": 3649697,
+      "avg_price": 74167.55
+    },
+    {
+      "Model": "M3",
+      "Region": "Middle East",
+      "total_sales": 3832415,
+      "avg_price": 74860.73
+    },
+    {
+      "Model": "M3",
+      "Region": "North America",
+      "total_sales": 3792785,
+      "avg_price": 74047.07
+    },
+    {
+      "Model": "M3",
+      "Region": "South America",
+      "total_sales": 3690509,
+      "avg_price": 73979.98
+    },
+    {
+      "Model": "M5",
+      "Region": "Africa",
+      "total_sales": 3676252,
+      "avg_price": 71172.97
+    },
+    {
+      "Model": "M5",
+      "Region": "Asia",
+      "total_sales": 3928390,
+      "avg_price": 74551.74
+    },
+    {
+      "Model": "M5",
+      "Region": "Europe",
+      "total_sales": 4002667,
+      "avg_price": 74354.47
+    },
+    {
+      "Model": "M5",
+      "Region": "Middle East",
+      "total_sales": 3936889,
+      "avg_price": 75229.33
+    },
+    {
+      "Model": "M5",
+      "Region": "North America",
+      "total_sales": 3602546,
+      "avg_price": 75158.02
+    },
+    {
+      "Model": "M5",
+      "Region": "South America",
+      "total_sales": 3632944,
+      "avg_price": 76476.59
+    },
+    {
+      "Model": "X1",
+      "Region": "Africa",
+      "total_sales": 3928136,
+      "avg_price": 75465.06
+    },
+    {
+      "Model": "X1",
+      "Region": "Asia",
+      "total_sales": 4192289,
+      "avg_price": 74646.86
+    },
+    {
+      "Model": "X1",
+      "Region": "Europe",
+      "total_sales": 3850033,
+      "avg_price": 74126.82
+    },
+    {
+      "Model": "X1",
+      "Region": "Middle East",
+      "total_sales": 3818212,
+      "avg_price": 75941.15
+    },
+    {
+      "Model": "X1",
+      "Region": "North America",
+      "total_sales": 3987029,
+      "avg_price": 76020.8
+    },
+    {
+      "Model": "X1",
+      "Region": "South America",
+      "total_sales": 3630361,
+      "avg_price": 75438.67
+    },
+    {
+      "Model": "X3",
+      "Region": "Africa",
+      "total_sales": 3742723,
+      "avg_price": 74841.47
+    },
+    {
+      "Model": "X3",
+      "Region": "Asia",
+      "total_sales": 3796115,
+      "avg_price": 76634.19
+    },
+    {
+      "Model": "X3",
+      "Region": "Europe",
+      "total_sales": 3705572,
+      "avg_price": 74102.84
+    },
+    {
+      "Model": "X3",
+      "Region": "Middle East",
+      "total_sales": 3745004,
+      "avg_price": 74260.11
+    },
+    {
+      "Model": "X3",
+      "Region": "North America",
+      "total_sales": 4056192,
+      "avg_price": 73762.42
+    },
+    {
+      "Model": "X3",
+      "Region": "South America",
+      "total_sales": 3699923,
+      "avg_price": 76613.96
+    },
+    {
+      "Model": "X5",
+      "Region": "Africa",
+      "total_sales": 3972541,
+      "avg_price": 73532.0
+    },
+    {
+      "Model": "X5",
+      "Region": "Asia",
+      "total_sales": 3748736,
+      "avg_price": 74568.82
+    },
+    {
+      "Model": "X5",
+      "Region": "Europe",
+      "total_sales": 3688138,
+      "avg_price": 76685.03
+    },
+    {
+      "Model": "X5",
+      "Region": "Middle East",
+      "total_sales": 3946209,
+      "avg_price": 74099.91
+    },
+    {
+      "Model": "X5",
+      "Region": "North America",
+      "total_sales": 3744219,
+      "avg_price": 74441.2
+    },
+    {
+      "Model": "X5",
+      "Region": "South America",
+      "total_sales": 3609906,
+      "avg_price": 75107.84
+    },
+    {
+      "Model": "X6",
+      "Region": "Africa",
+      "total_sales": 3630167,
+      "avg_price": 75539.97
+    },
+    {
+      "Model": "X6",
+      "Region": "Asia",
+      "total_sales": 3756074,
+      "avg_price": 75455.82
+    },
+    {
+      "Model": "X6",
+      "Region": "Europe",
+      "total_sales": 3772519,
+      "avg_price": 73977.98
+    },
+    {
+      "Model": "X6",
+      "Region": "Middle East",
+      "total_sales": 3777388,
+      "avg_price": 73640.65
+    },
+    {
+      "Model": "X6",
+      "Region": "North America",
+      "total_sales": 3702034,
+      "avg_price": 74068.39
+    },
+    {
+      "Model": "X6",
+      "Region": "South America",
+      "total_sales": 4023804,
+      "avg_price": 73928.39
+    },
+    {
+      "Model": "i3",
+      "Region": "Africa",
+      "total_sales": 3967283,
+      "avg_price": 74441.95
+    },
+    {
+      "Model": "i3",
+      "Region": "Asia",
+      "total_sales": 3739218,
+      "avg_price": 76218.33
+    },
+    {
+      "Model": "i3",
+      "Region": "Europe",
+      "total_sales": 3954257,
+      "avg_price": 74749.57
+    },
+    {
+      "Model": "i3",
+      "Region": "Middle East",
+      "total_sales": 3840814,
+      "avg_price": 72935.32
+    },
+    {
+      "Model": "i3",
+      "Region": "North America",
+      "total_sales": 3872237,
+      "avg_price": 75508.6
+    },
+    {
+      "Model": "i3",
+      "Region": "South America",
+      "total_sales": 3760040,
+      "avg_price": 75040.78
+    },
+    {
+      "Model": "i8",
+      "Region": "Africa",
+      "total_sales": 3586673,
+      "avg_price": 74196.25
+    },
+    {
+      "Model": "i8",
+      "Region": "Asia",
+      "total_sales": 3975942,
+      "avg_price": 75861.85
+    },
+    {
+      "Model": "i8",
+      "Region": "Europe",
+      "total_sales": 4202401,
+      "avg_price": 76662.48
+    },
+    {
+      "Model": "i8",
+      "Region": "Middle East",
+      "total_sales": 3750693,
+      "avg_price": 75370.97
+    },
+    {
+      "Model": "i8",
+      "Region": "North America",
+      "total_sales": 3987274,
+      "avg_price": 74510.35
+    },
+    {
+      "Model": "i8",
+      "Region": "South America",
+      "total_sales": 3920908,
+      "avg_price": 75417.9
+    }
+  ]
+}
